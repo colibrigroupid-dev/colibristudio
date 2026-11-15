@@ -51,6 +51,12 @@ section > header p { color: var(--muted); font-size: 15px }
 .cards.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .card .k { font: 500 26px/1 var(--display); color: var(--honey) }
 .lead { font: 500 clamp(19px, 2.3vw, 24px)/1.35 var(--display); max-width: 30ch }
+.gal { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.gal figure { margin: 0; display: grid; gap: 6px }
+.gal .big { grid-column: 1 / -1 }
+.gal img { width: 100%; height: auto; display: block; border-radius: 6px; background: #EADFC6 }
+.gal figcaption { font-size: 13.5px; color: var(--muted) }
+@media (max-width: 640px) { .gal { grid-template-columns: 1fr } }
 .tblwrap { overflow-x: auto }
 table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px }
 th { text-align: left; font: 600 12px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 8px 10px 0 }
@@ -124,6 +130,11 @@ tr.pick td:first-child { padding-left: 10px }
 </div>
 
 <div class="wrap">
+
+<section>
+  <header><h2>Как это выглядит</h2><p>Первые фотокадры упаковки. Это макеты: настоящую соту ещё не отливали.</p></header>
+  <div class="body"><div class="gal"><figure class="big"><img src="foto/dve-linejki.jpg" alt="Две линейки: SOTA МЁД в чай и кофе, SOTA ЗАВТРАК — мёд с орехами" width="1600" height="893" loading="lazy" decoding="async"><figcaption>Две линейки: SOTA МЁД в чай и кофе, SOTA ЗАВТРАК — мёд с орехами</figcaption></figure><figure class=""><img src="foto/med-v-kofe.jpg" alt="МЁД: порция вместо сиропа" width="1600" height="893" loading="lazy" decoding="async"><figcaption>МЁД: порция вместо сиропа</figcaption></figure><figure class=""><img src="foto/zavtrak-lozhkoj.jpg" alt="ЗАВТРАК: едят ложкой" width="1600" height="893" loading="lazy" decoding="async"><figcaption>ЗАВТРАК: едят ложкой</figcaption></figure><figure class=""><img src="foto/na-hodu.jpg" alt="На ходу: открыть одной рукой" width="1600" height="893" loading="lazy" decoding="async"><figcaption>На ходу: открыть одной рукой</figcaption></figure><figure class=""><img src="foto/sota-bar.jpg" alt="SOTA bar у кассы: идея стойки, надписи на крышках условные" width="1600" height="893" loading="lazy" decoding="async"><figcaption>SOTA bar у кассы: идея стойки, надписи на крышках условные</figcaption></figure></div></div>
+</section>
 
 <section>
   <header><h2>Название</h2><p>Одно слово латиницей: одинаково читается на русском и казахском и не меняется на упаковке.</p></header>
