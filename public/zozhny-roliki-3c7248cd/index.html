@@ -1,0 +1,282 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Ролики для вдохновения</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
+<style>
+/* Раскладка: телефон — одна колонка карточек, сверху липкая полоса подборок и поиск; на широком экране — 2–3 колонки. */
+:root{
+  --bg:#eef1ee; --card:#ffffff; --ink:#18201c; --mute:#56645d; --line:#d3dbd5;
+  --acc:#0f6b58; --acc-ink:#ffffff; --acc-soft:#d8ece5; --hot:#c2410c; --hot-soft:#fde4d6; --like:#be185d; --like-soft:#fbe0ec;
+  --chip:#e3e9e5; --ph:#c9d3cd;
+  --f-head:"Unbounded","Golos Text",system-ui,sans-serif; --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1412; --card:#18201c; --ink:#e8eeea; --mute:#a2b1a9; --line:#2b3732; --acc:#5fd0b2; --acc-ink:#0f1412; --acc-soft:#173a31;
+  --hot:#fb923c; --hot-soft:#3b2416; --like:#f472b6; --like-soft:#3a1a2b; --chip:#222c27; --ph:#26312c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1412; --card:#18201c; --ink:#e8eeea; --mute:#a2b1a9; --line:#2b3732; --acc:#5fd0b2; --acc-ink:#0f1412; --acc-soft:#173a31;
+  --hot:#fb923c; --hot-soft:#3b2416; --like:#f472b6; --like-soft:#3a1a2b; --chip:#222c27; --ph:#26312c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 26px/1.15 var(--f-head);margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 4px;max-width:62ch;font-size:17px}
+.store{font-size:15px;color:var(--mute);margin:0 0 14px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);padding:10px 0 10px;margin:0 -2px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font:600 16px var(--f-body);padding:10px 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tab[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.tab .n{font-weight:500;opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;align-items:center;padding:0 2px}
+.search{flex:1;min-width:0;font:inherit;font-size:17px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn{font:600 16px var(--f-body);padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.on{border-color:var(--acc);color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:12px 2px 2px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);font-weight:500;min-width:0}
+.filters select{width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.count{font-size:15px;color:var(--mute);margin:14px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.thumb{position:relative;display:block;aspect-ratio:16/9;background:var(--ph);background-repeat:no-repeat;background-size:1000% 1000%;max-width:100%}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 22px var(--f-head);color:var(--mute);padding:12px;text-align:center}
+.badges{position:absolute;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;gap:6px;pointer-events:none}
+.bd{font:600 13px var(--f-body);padding:3px 8px;border-radius:7px;background:rgba(10,14,12,.82);color:#fff}
+.bd.pl{letter-spacing:.02em}
+.body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;min-width:0;flex:1}
+.title{font:600 18px/1.35 var(--f-body);margin:0;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.title:hover{text-decoration:underline}
+.by{font-size:15px;color:var(--mute);margin:0;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;font-variant-numeric:tabular-nums}
+.stats b{font-weight:700}
+.ix{font-weight:700;color:var(--hot)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;background:var(--chip);border-radius:999px;padding:3px 10px}
+.chip.hot{background:var(--hot-soft);color:var(--hot);font-weight:600}
+.chip.own{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.why{font-size:15.5px;margin:0;padding:9px 11px;border-radius:10px;background:var(--hot-soft);color:var(--ink)}
+.why b{color:var(--hot)}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;color:var(--acc);list-style:none;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" ▾"}
+details[open] summary::after{content:" ▴"}
+.more{display:flex;flex-direction:column;gap:9px;font-size:15.5px;padding-top:6px}
+.more p{margin:0}
+.more .lbl{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:2px}
+.idea{background:var(--acc-soft);border-radius:10px;padding:10px 12px}
+.warn{font-size:14.5px;color:var(--mute)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:4px}
+.mk{font:600 15.5px var(--f-body);padding:11px 8px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mk.like[aria-pressed="true"]{background:var(--like-soft);border-color:var(--like);color:var(--like)}
+.mk.work[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.team{font-size:13.5px;color:var(--mute);grid-column:1/-1}
+.rzb{grid-column:1/-1;display:block;text-align:center;text-decoration:none;font:600 15.5px var(--f-body);padding:11px 8px;border-radius:12px;background:var(--ink);color:var(--bg)}
+.more ul{margin:0;padding-left:20px}.more li{margin:0 0 5px}
+.more table{border-collapse:collapse;width:100%;font-size:14.5px}.more td{padding:5px 8px 5px 0;border-bottom:1px solid var(--line);vertical-align:top}.more td:first-child{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.post{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:15px}
+.cp{align-self:flex-start;font:600 15px var(--f-body);padding:9px 13px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.moreall{display:block;margin:22px auto 0;min-width:240px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:24px;color:var(--mute);font-size:17px}
+.mine{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 2px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:30}
+.foot{margin-top:34px;font-size:14.5px;color:var(--mute);max-width:72ch}
+@media (max-width:520px){h1{font-size:22px}.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <h1>Ролики для вдохновения</h1>
+  <p class="lead">Что сейчас смотрят в нише: печень, зарядки, цигун, долголетие. Нажмите на обложку — откроется оригинал. Отмечайте, что нравится и что берёте в работу. Кнопка «Разобрать в боте» пришлёт короткий фрагмент ролика в Telegram — запишите на него реакцию, и бот соберёт ролик «смотрю и комментирую».</p>
+  <p class="store" id="store">Отметки сохраняются на этом устройстве.</p>
+
+  <div class="top">
+    <div class="tabs" id="tabs" role="group" aria-label="Подборки"></div>
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="Поиск" aria-label="Поиск по названию и автору" autocomplete="off">
+      <button class="btn" id="fbtn" aria-expanded="false" aria-controls="filters">Фильтры</button>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <label>Площадка<select id="f-p"><option value="">все</option><option value="yt">YouTube</option><option value="ig">Instagram</option><option value="vk">ВК Видео</option><option value="rt">Рутуб</option><option value="dz">Дзен</option></select></label>
+      <label>Тема<select id="f-tm"><option value="">все</option><option value="печень">печень и желчь</option><option value="зарядка">зарядка и комплексы</option><option value="долголетие">долголетие и возраст</option><option value="цигун">цигун и восток</option><option value="суставы">суставы и ноги</option><option value="спина">спина</option><option value="шея">шея</option><option value="лимфа">лимфа и отёки</option><option value="дыхание">дыхание</option><option value="сосуды">давление и сосуды</option></select></label>
+      <label>Формат<select id="f-f"><option value="">любой</option><option value="short">короткие (Shorts, рилсы)</option><option value="long">длинные</option></select></label>
+      <label>Период<select id="f-d"><option value="">за всё время</option><option value="30">последние 30 дней</option><option value="90">последние 90 дней</option><option value="365">последний год</option></select></label>
+      <label>Размер канала<select id="f-s"><option value="">любой</option><option value="0-10000">до 10 тыс.</option><option value="10000-100000">10–100 тыс.</option><option value="100000-1000000">100 тыс. – 1 млн</option><option value="1000000-1e12">больше 1 млн</option></select></label>
+      <label>Сортировка<select id="f-o"><option value="i">сильнее всего залетели</option><option value="v">больше всего просмотров</option><option value="d">сначала новые</option></select></label>
+    </div>
+  </div>
+
+  <div class="mine" id="mine" hidden>
+    <button class="btn main" id="copy">Скопировать список</button>
+    <span class="store">Текст со ссылками — отправьте Александру или боту.</span>
+  </div>
+  <p class="count" id="count" aria-live="polite">Загружаю ролики…</p>
+  <div class="grid" id="grid"></div>
+  <button class="btn moreall" id="more" hidden>Показать ещё</button>
+
+  <p class="foot">«×N» — во сколько раз ролик набрал больше, чем обычно набирает ролик у канала такого же размера и возраста. Строка «почему залетел» есть только там, где ролик разобран или виден по цифрам; идеи «как снять» — из списка, проверенного по канону. Названия чужих роликов показаны как есть: это витрина рынка, а не советы. Собрано 29.11.2026: YouTube, Рутуб, часть ВК Видео, Дзена и Instagram. Видео не скачаны и здесь не хранятся — только ссылки на оригиналы.</p>
+</div>
+
+<script>
+(function(){
+"use strict";
+const PL={yt:"YouTube",ig:"Instagram",vk:"ВК Видео",rt:"Рутуб",dz:"Дзен"};
+const TABS=[
+  {id:"rastut",t:"Растут сейчас",f:x=>x.fresh&&x.i>=5,o:"i"},
+  {id:"razbory",t:"Разборы",f:x=>!!x.rz,o:"i"},
+  {id:"luchshie",t:"Лучшие за всё время",f:x=>x.top,o:"i"},
+  {id:"pechen",t:"Печень",f:x=>x.tm==="печень"&&!x.own,o:"i"},
+  {id:"zaryadki",t:"Зарядки и комплексы",f:x=>["зарядка","цигун","суставы","спина","шея","дыхание","лимфа"].includes(x.tm)&&!x.own,o:"i"},
+  {id:"dolgoletie",t:"Долголетие",f:x=>x.tm==="долголетие"&&!x.own,o:"i"},
+  {id:"shorts",t:"Shorts и рилсы",f:x=>x.f==="short"&&!x.own,o:"i"},
+  {id:"nashe",t:"Что у нас уже залетало",f:x=>x.own,o:"v"},
+  {id:"moe",t:"Моё",f:x=>mine(x.k),o:"d"},
+  {id:"vse",t:"Все",f:x=>!x.own,o:"i"}
+];
+const PAGE=24, BOT="zozhny_fabrika_bot";
+const SP={smotrit:"Смотрит и комментирует",peresnyat:"Переснять по-своему",oba:"Можно и смотреть, и переснять"};
+let D=[],tab="rastut",shown=PAGE,marks={},team={},store=null,meId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
+function n(v){if(v==null)return"—";if(v>=1e6)return(v/1e6).toFixed(1).replace(".",",")+" млн";if(v>=1e4)return Math.round(v/1e3)+" тыс.";if(v>=1e3)return(v/1e3).toFixed(1).replace(".",",")+" тыс.";return String(v)}
+function dur(s){if(!s)return"";const m=Math.floor(s/60),r=s%60;return m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0")+":"+String(r).padStart(2,"0"):m+":"+String(r).padStart(2,"0")}
+function when(x){if(x.dtxt)return x.dtxt;if(x.age==null)return"";if(x.age<1)return"сегодня";if(x.age<31)return x.age+" дн. назад";if(x.age<365)return Math.round(x.age/30)+" мес. назад";const y=Math.round(x.age/365);return y+(y===1?" год":y<5?" года":" лет")+" назад"}
+function mine(k){const m=marks[k];return !!(m&&(m.like||m.work))}
+
+/* ── отметки: общие через хранилище страницы, иначе на устройстве ── */
+function loadLocal(){try{marks=JSON.parse(localStorage.getItem("vitrina:marks")||"{}")||{}}catch(e){marks={}}}
+function saveLocal(){try{localStorage.setItem("vitrina:marks",JSON.stringify(marks))}catch(e){}}
+async function setMark(k,field){
+  const m=Object.assign({like:false,work:false},marks[k]);m[field]=!m[field];marks[k]=m;
+  if(store&&meId){try{const ref=store.collection("otmetki").doc(docId(k));
+      if(!m.like&&!m.work)await ref.delete();else await ref.set({k:k,uid:meId,like:m.like,work:m.work,t:Date.now()});}
+    catch(e){toast("Не удалось сохранить отметку. Она осталась на этом устройстве.");saveLocal()}}
+  else saveLocal();
+  render(false);
+}
+function docId(k){return (k+"__"+meId).replace(/[^A-Za-z0-9_-]/g,"_").slice(0,190)}
+async function connectStore(){
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
+    if(!db||!user)return;
+    const id=await user.id(); if(!id)return;
+    store=db; meId=id;
+    let timer=setTimeout(()=>{$("store").textContent="Общие отметки не загрузились. Пока отметки сохраняются на этом устройстве."},10000);
+    db.collection("otmetki").onSnapshot(snap=>{
+      clearTimeout(timer);
+      const mm={},tt={};
+      snap.docs.forEach(d=>{const v=d.data()||{};if(typeof v.k!=="string")return;
+        if(v.uid===meId)mm[v.k]={like:!!v.like,work:!!v.work};
+        else{const t=tt[v.k]||(tt[v.k]={like:0,work:0});if(v.like)t.like++;if(v.work)t.work++;}});
+      const local=marks; marks=mm; team=tt;
+      $("store").textContent="Отметки общие: их видят все, кому Александр открыл эту страницу.";
+      render(false);
+      // перенести отметки, сделанные до подключения, в общее хранилище — по одной
+      Object.keys(local).forEach(k=>{if(!mm[k]&&(local[k].like||local[k].work)){marks[k]=local[k];db.collection("otmetki").doc(docId(k)).set({k:k,uid:meId,like:!!local[k].like,work:!!local[k].work,t:Date.now()}).catch(()=>{})}});
+    },()=>{clearTimeout(timer);store=null;$("store").textContent="Общие отметки недоступны. Отметки сохраняются на этом устройстве."});
+  }catch(e){}
+}
+
+/* ── отбор и вывод ── */
+function filtered(){
+  const T=TABS.find(t=>t.id===tab), q=$("q").value.trim().toLowerCase().replace(/ё/g,"е");
+  const fp=$("f-p").value,ftm=$("f-tm").value,ff=$("f-f").value,fd=+$("f-d").value||0,fs=$("f-s").value,fo=$("f-o").value||T.o;
+  let r=D.filter(x=>T.f(x)
+    &&(!fp||x.p===fp)&&(!ftm||x.tm===ftm)&&(!ff||x.f===ff)
+    &&(!fd||(x.age!=null&&x.age<=fd))
+    &&(!fs||(x.s!=null&&x.s>=+fs.split("-")[0]&&x.s<+fs.split("-")[1]))
+    &&(!q||x._q.includes(q)));
+  const key={i:x=>x.i!=null?x.i:(x.ia!=null?x.ia:-1),v:x=>x.v||0,d:x=>x.age!=null?-x.age:-1e9}[fo];
+  r.sort((a,b)=>key(b)-key(a)||((b.v||0)-(a.v||0)));
+  return r;
+}
+function card(x){
+  const ob=x.ob?`background-image:url(oblozhki/list-${x.ob[0]}.jpg);background-position:${(x.ob[1]%10)*100/9}% ${Math.floor(x.ob[1]/10)*100/9}%`:"";
+  const m=marks[x.k]||{}, tm=team[x.k];
+  const ix=x.i!=null?`<span class="ix" title="Во сколько раз больше обычного">×${String(x.i>=10?Math.round(x.i):x.i).replace(".",",")}</span>`
+          :x.ia!=null?`<span class="ix" title="Во сколько раз больше соседних роликов Алексея">×${String(x.ia).replace(".",",")} к соседним</span>`:"";
+  const more=[];
+  if(x.fr)more.push(`<p><span class="lbl">Первые секунды</span>«${esc(x.fr)}»</p>`);
+  if(x.o_t)more.push(`<p><span class="lbl">Описание автора</span>${esc(x.o_t)}</p>`);
+  if(x.rz){const z=x.rz;
+    more.push(`<p><span class="lbl">Разбор · ${esc(SP[z.sp]||"")}</span><b>${esc(z.nazv)}</b></p>`);
+    more.push(`<div><span class="lbl">Почему взлетел</span><ul>${z.why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`);
+    more.push(`<p><span class="lbl">Акцент</span>${esc(z.ak)}</p>`);
+    more.push(`<div><span class="lbl">Как построен</span><table>${z.st.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td></tr>`).join("")}</table></div>`);
+    if(z.sm.length)more.push(`<div class="idea"><span class="lbl">Если смотреть и комментировать</span><ul>${z.sm.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`);
+    if(z.per)more.push(`<div class="idea"><span class="lbl">Если переснять по-своему</span><p>${esc(z.per)}</p></div>`);
+    more.push(`<p class="warn"><span class="lbl">Осторожно</span>${esc(z.warn)}</p>`);
+    more.push(`<div><span class="lbl">Готовый пост ${z.tip==="vebinar"?"с приглашением на вебинар":"с кодовым словом ТЕСТ"}</span><div class="post">${esc(z.post)}</div></div><button class="cp" data-post="${esc(x.k)}">Скопировать пост</button>`);
+  }
+  if(x.idea&&!x.rz)more.push(`<div class="idea"><span class="lbl">Как снять Алексею</span><p><b>${x.idea.n?"Идея № "+x.idea.n+": ":""}«${esc(x.idea.t)}»</b>${x.idea.d?" · "+esc(x.idea.d):""}</p>${x.idea.s?`<p>${esc(x.idea.s)}</p>`:""}</div>`);
+  if(x.idea&&x.idea.warn&&!x.rz)more.push(`<p class="warn"><span class="lbl">Осторожно</span>${esc(x.idea.warn)}</p>`);
+  return `<article class="card">
+  <a class="thumb" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener" style="${ob}" aria-label="Открыть ролик на площадке ${esc(PL[x.p])}">
+    ${x.ob?"":`<span class="ph">${esc(PL[x.p])}</span>`}
+    <span class="badges"><span class="bd pl">${esc(PL[x.p])}${x.f==="short"?" · коротко":""}</span>${x.dur?`<span class="bd">${dur(x.dur)}</span>`:""}</span>
+  </a>
+  <div class="body">
+    <a class="title" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a>
+    <p class="by">${esc(x.a)}${x.s?" · "+n(x.s)+" подписчиков":""}</p>
+    <div class="stats"><span><b>${n(x.v)}</b> просм.</span>${when(x)?`<span>${esc(when(x))}</span>`:""}${ix}</div>
+    <div class="chips">${x.own?'<span class="chip own">Алексей</span>':""}${x.top?'<span class="chip hot">в верхних 10 %</span>':""}${x.tm&&x.tm!=="другое"?`<span class="chip">${esc(x.tm)}</span>`:""}</div>
+    ${x.why?`<p class="why"><b>Почему залетел:</b> ${esc(x.why)}</p>`:""}
+    ${more.length?`<details${x.rz&&tab==="razbory"?" open":""}><summary>${x.rz?"Полный разбор и пост":x.idea?"Как снять и подробности":"Подробности"}</summary><div class="more">${more.join("")}</div></details>`:""}
+    <div class="acts">
+      <button class="mk like" data-k="${esc(x.k)}" data-f="like" aria-pressed="${!!m.like}">${m.like?"♥ Нравится":"♡ Нравится"}</button>
+      <button class="mk work" data-k="${esc(x.k)}" data-f="work" aria-pressed="${!!m.work}">${m.work?"✓ В работе":"Взять в работу"}</button>
+      ${(x.p==="yt"||x.p==="rt")&&!x.own?`<a class="rzb" href="https://t.me/${BOT}?start=r_${encodeURIComponent(x.k)}" target="_blank" rel="noopener">Разобрать в боте: фрагмент и реакция</a>`:""}
+      ${tm&&(tm.like||tm.work)?`<span class="team">У команды: ${tm.work?"в работе — "+tm.work:""}${tm.work&&tm.like?", ":""}${tm.like?"нравится — "+tm.like:""}</span>`:""}
+    </div>
+  </div>
+</article>`;
+}
+function render(reset){
+  if(reset)shown=PAGE;
+  const r=filtered(), T=TABS.find(t=>t.id===tab);
+  $("count").textContent=r.length?`${T.t}: ${r.length} ${plural(r.length)}`:"";
+  $("grid").innerHTML=r.length?r.slice(0,shown).map(card).join(""):`<div class="empty">${tab==="moe"?"Здесь появятся ролики, которые вы отметили «Нравится» или «Взять в работу».":"Под эти условия роликов нет. Попробуйте убрать фильтр или поиск."}</div>`;
+  $("more").hidden=r.length<=shown; $("more").textContent=`Показать ещё (${Math.min(PAGE,r.length-shown)})`;
+  $("mine").hidden=tab!=="moe"||!r.length;
+  document.querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.id===tab);const c=b.querySelector(".n");if(c&&b.dataset.id==="moe")c.textContent=Object.keys(marks).filter(mine).length||""});
+}
+function plural(k){const a=k%10,b=k%100;return a===1&&b!==11?"ролик":a>=2&&a<=4&&(b<10||b>=20)?"ролика":"роликов"}
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+function copyList(){
+  const pick=D.filter(x=>mine(x.k)), w=pick.filter(x=>marks[x.k].work), l=pick.filter(x=>marks[x.k].like&&!marks[x.k].work);
+  const line=x=>`• ${x.t} — ${x.a} (${n(x.v)} просм.)\n  ${x.u}`;
+  const txt=[w.length?"Беру в работу:\n"+w.map(line).join("\n"):"", l.length?"Нравится:\n"+l.map(line).join("\n"):""].filter(Boolean).join("\n\n");
+  const ok=()=>toast("Список скопирован");
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;top:0;left:0;width:100%;height:40vh;z-index:40;font-size:16px";document.body.appendChild(ta);ta.select();toast("Выделено — нажмите «Копировать»");setTimeout(()=>ta.remove(),15000)};
+  try{navigator.clipboard.writeText(txt).then(ok,fallback)}catch(e){fallback()}
+}
+
+/* ── события ── */
+$("tabs").innerHTML=TABS.map(t=>`<button class="tab" data-id="${t.id}" aria-pressed="false">${t.t}<span class="n"></span></button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.id;$("f-o").value=TABS.find(t=>t.id===tab).o;render(true);window.scrollTo({top:0})});
+$("q").addEventListener("input",()=>render(true));
+document.querySelectorAll(".filters select").forEach(s=>s.addEventListener("change",()=>render(true)));
+$("fbtn").addEventListener("click",()=>{const f=$("filters");f.hidden=!f.hidden;$("fbtn").setAttribute("aria-expanded",!f.hidden);$("fbtn").classList.toggle("on",!f.hidden)});
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".mk");if(b)setMark(b.dataset.k,b.dataset.f);
+  const c=e.target.closest(".cp");if(c){const x=D.find(y=>y.k===c.dataset.post);if(!x)return;
+    const done=()=>{c.textContent="Скопировано";setTimeout(()=>c.textContent="Скопировать пост",1600)};
+    const sel=()=>{const p=c.previousElementSibling.querySelector(".post");const rg=document.createRange();rg.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(rg);c.textContent="Выделено — скопируйте"};
+    try{navigator.clipboard.writeText(x.rz.post).then(done,sel)}catch(err){sel()}}});
+$("more").addEventListener("click",()=>{shown+=PAGE;render(false)});
+$("copy").addEventListener("click",copyList);
+
+loadLocal();
+fetch("roliki.json").then(r=>r.json()).then(d=>{
+  D=d; D.forEach(x=>{x._q=((x.t||"")+" "+(x.a||"")).toLowerCase().replace(/ё/g,"е")});
+  const c={};TABS.forEach(t=>c[t.id]=D.filter(t.f).length);
+  document.querySelectorAll(".tab").forEach(b=>{if(b.dataset.id!=="moe")b.querySelector(".n").textContent=c[b.dataset.id]});
+  render(true);
+}).catch(()=>{$("count").textContent="Не удалось загрузить список роликов. Обновите страницу."});
+connectStore();
+})();
+</script>
+</body></html>
