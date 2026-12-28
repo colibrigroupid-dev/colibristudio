@@ -9,7 +9,7 @@ const cenaSajta=n=>DIZAJN+n*ZA_TOVAR+osn({sajt:1}).reduce((a,o)=>a+o.p,0);
 const cena=(x,q=1)=>x.id==='sajt'?cenaSajta(S.n):x.p*q;
 const est=(ids,s=S.sel)=>ids.every(i=>s[i]);
 const SROK=Date.parse('2027-01-01T00:00:00+05:00');
-const skidka=s=>Date.now()>=SROK?0:est(['sajt','vitrina','otvety'],s)?70000:!s.sajt&&est(['vitrina','otvety'],s)?30000:0;
+const skidka=s=>Date.now()>=SROK?0:est(['sajt','vitrina','otvety'],s)?65000:!s.sajt&&est(['vitrina','otvety'],s)?30000:0;
 const summa=s=>P.reduce((a,x)=>a+(s[x.id]&&x.p!==null&&!x.mes?cena(x,s[x.id]):0),0)-skidka(s);
 const yarlyk=x=>x.p===null?T('Посчитаем отдельно'):x.mes?T('{0} в месяц',f(cena(x))):x.ot?fot(cena(x)):f(cena(x));
 const kopija=s=>Object.fromEntries(Object.entries(s||{}).filter(([k,v])=>po(k)&&v>0).map(([k,v])=>[k,Math.min(po(k).max||1,Math.floor(v)||1)]));
