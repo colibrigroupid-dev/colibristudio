@@ -100,6 +100,7 @@
   /* сетка кадров */
   .frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,34px) clamp(14px,2vw,28px);margin-top:44px}
   figure{cursor:zoom-in}
+  figure:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
   figure img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s var(--ease),filter .5s}
   figure:hover img{filter:brightness(1.06)}
   figcaption{margin-top:12px;font-size:15px;color:#d3c8b6;line-height:1.5}
@@ -125,7 +126,7 @@
   .cols li:last-child{border-bottom:1px solid var(--line)}
   .cols .live h3{color:var(--amber)}
   .cols .ai h3{color:var(--steel)}
-  table{width:100%;border-collapse:collapse;margin-top:48px;font-size:15.5px}
+  table{width:100%;max-width:960px;border-collapse:collapse;margin-top:48px;font-size:15.5px}
   th{text-align:left;font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);padding:0 12px 12px 0;border-bottom:1px solid var(--line)}
   td{padding:13px 12px 13px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#d3c8b6}
   td.tc{font-family:var(--mono);font-size:13px;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -277,14 +278,14 @@
     <h2>Восемь опорных кадров</h2>
     <p class="lead">Мир клипа строка за&nbsp;строкой: от&nbsp;пустого стола до&nbsp;полного.</p>
     <div class="frames">
-      <figure><img src="assets/01-stol.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>01</s>Интро</b>Один за&nbsp;столом. Одна лампа, пустые стулья.</figcaption></figure>
-      <figure><img src="assets/02-zal.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>02</s>«А мне не важно, кто остальные»</b>Зал. Сотни склонённых голов, один стоит. Над ним лезвие света.</figcaption></figure>
-      <figure><img src="assets/03-shepot.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>03</s>«За тихим шёпотом гильотины»</b>Через плечо героя: серые фигуры шепчут друг другу в&nbsp;ухо.</figcaption></figure>
-      <figure><img src="assets/04-lezvie.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>04</s>«Склоняют голову»</b>Лезвие опускается. Он не&nbsp;наклоняет головы.</figcaption></figure>
-      <figure><img src="assets/05-spina.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>05</s>«Со мной те, кто прикроет спину»</b>Сверху: пятеро спиной к&nbsp;спине. Тёплое кольцо в&nbsp;холодной толпе.</figcaption></figure>
-      <figure><img src="assets/06-porog.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>06</s>«И мне не важно, кто остальные»</b>Порог. Лезвие стало дверью, он выходит в&nbsp;тёплый свет.</figcaption></figure>
-      <figure><img src="assets/07-final.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>07</s>Финал</b>Стол полон. За&nbsp;стеклом остальные растворяются в&nbsp;дожде.</figcaption></figure>
-      <figure><img src="assets/08-poster.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>08</s>Ключевой арт</b>Спина, лезвие света, склонённая толпа. Место под название.</figcaption></figure>
+      <figure><img src="assets/01-stol.jpg" width="1920" height="1074" alt="Интро. Один за столом. Одна лампа, пустые стулья." loading="lazy"><figcaption><b><s>01</s>Интро</b>Один за&nbsp;столом. Одна лампа, пустые стулья.</figcaption></figure>
+      <figure><img src="assets/02-zal.jpg" width="1920" height="1074" alt="А мне не важно, кто остальные. Зал. Сотни склонённых голов, один стоит. Над ним лезвие света." loading="lazy"><figcaption><b><s>02</s>«А мне не важно, кто остальные»</b>Зал. Сотни склонённых голов, один стоит. Над ним лезвие света.</figcaption></figure>
+      <figure><img src="assets/03-shepot.jpg" width="1920" height="1074" alt="За тихим шёпотом гильотины. Через плечо героя: серые фигуры шепчут друг другу в ухо." loading="lazy"><figcaption><b><s>03</s>«За тихим шёпотом гильотины»</b>Через плечо героя: серые фигуры шепчут друг другу в&nbsp;ухо.</figcaption></figure>
+      <figure><img src="assets/04-lezvie.jpg" width="1920" height="1074" alt="Склоняют голову. Лезвие опускается. Он не наклоняет головы." loading="lazy"><figcaption><b><s>04</s>«Склоняют голову»</b>Лезвие опускается. Он не&nbsp;наклоняет головы.</figcaption></figure>
+      <figure><img src="assets/05-spina.jpg" width="1920" height="1074" alt="Со мной те, кто прикроет спину. Сверху: пятеро спиной к спине. Тёплое кольцо в холодной толпе." loading="lazy"><figcaption><b><s>05</s>«Со мной те, кто прикроет спину»</b>Сверху: пятеро спиной к&nbsp;спине. Тёплое кольцо в&nbsp;холодной толпе.</figcaption></figure>
+      <figure><img src="assets/06-porog.jpg" width="1920" height="1074" alt="И мне не важно, кто остальные. Порог. Лезвие стало дверью, он выходит в тёплый свет." loading="lazy"><figcaption><b><s>06</s>«И мне не важно, кто остальные»</b>Порог. Лезвие стало дверью, он выходит в&nbsp;тёплый свет.</figcaption></figure>
+      <figure><img src="assets/07-final.jpg" width="1920" height="1074" alt="Финал. Стол полон. За стеклом остальные растворяются в дожде." loading="lazy"><figcaption><b><s>07</s>Финал</b>Стол полон. За&nbsp;стеклом остальные растворяются в&nbsp;дожде.</figcaption></figure>
+      <figure><img src="assets/08-poster.jpg" width="1920" height="1074" alt="Ключевой арт. Спина, лезвие света, склонённая толпа. Место под название." loading="lazy"><figcaption><b><s>08</s>Ключевой арт</b>Спина, лезвие света, склонённая толпа. Место под название.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -295,12 +296,12 @@
     <h2>Он в этом мире</h2>
     <p class="lead">Кадры собраны по&nbsp;фотографиям артиста. В&nbsp;клипе лицо, руки и&nbsp;пение снимаются живьём, всё остальное строится вокруг него.</p>
     <div class="frames">
-      <figure><img src="assets/11-stol-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>11</s>Стол</b>Поёт за&nbsp;столом под лампой. Красные линзы.</figcaption></figure>
-      <figure><img src="assets/12-zal-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>12</s>Зал</b>Лицом к&nbsp;нам среди склонённых голов, лезвие над ним. Синие линзы.</figcaption></figure>
-      <figure><img src="assets/13-shepot-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>13</s>Шёпот</b>Профиль, за&nbsp;спиной шепчут. В&nbsp;линзе отражается лезвие.</figcaption></figure>
-      <figure><img src="assets/14-kolco-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>14</s>Кольцо</b>Те, кто прикроет спину: четверо спиной к&nbsp;нему, он лицом к&nbsp;нам.</figcaption></figure>
-      <figure><img src="assets/15-mikrofon-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>15</s>Микрофон в зале</b>Его концерт внутри зала остальных. Открытая ладонь, красный галстук.</figcaption></figure>
-      <figure><img src="assets/16-porog-leps.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>16</s>Порог</b>Оглянулся с&nbsp;порога. Одна линза красная, другая синяя.</figcaption></figure>
+      <figure><img src="assets/11-stol-leps.jpg" width="1920" height="1074" alt="Стол. Поёт за столом под лампой. Красные линзы." loading="lazy"><figcaption><b><s>11</s>Стол</b>Поёт за&nbsp;столом под лампой. Красные линзы.</figcaption></figure>
+      <figure><img src="assets/12-zal-leps.jpg" width="1920" height="1074" alt="Зал. Лицом к нам среди склонённых голов, лезвие над ним. Синие линзы." loading="lazy"><figcaption><b><s>12</s>Зал</b>Лицом к&nbsp;нам среди склонённых голов, лезвие над ним. Синие линзы.</figcaption></figure>
+      <figure><img src="assets/13-shepot-leps.jpg" width="1920" height="1074" alt="Шёпот. Профиль, за спиной шепчут. В линзе отражается лезвие." loading="lazy"><figcaption><b><s>13</s>Шёпот</b>Профиль, за&nbsp;спиной шепчут. В&nbsp;линзе отражается лезвие.</figcaption></figure>
+      <figure><img src="assets/14-kolco-leps.jpg" width="1920" height="1074" alt="Кольцо. Те, кто прикроет спину: четверо спиной к нему, он лицом к нам." loading="lazy"><figcaption><b><s>14</s>Кольцо</b>Те, кто прикроет спину: четверо спиной к&nbsp;нему, он лицом к&nbsp;нам.</figcaption></figure>
+      <figure><img src="assets/15-mikrofon-leps.jpg" width="1920" height="1074" alt="Микрофон в зале. Его концерт внутри зала остальных. Открытая ладонь, красный галстук." loading="lazy"><figcaption><b><s>15</s>Микрофон в зале</b>Его концерт внутри зала остальных. Открытая ладонь, красный галстук.</figcaption></figure>
+      <figure><img src="assets/16-porog-leps.jpg" width="1920" height="1074" alt="Порог. Оглянулся с порога. Одна линза красная, другая синяя." loading="lazy"><figcaption><b><s>16</s>Порог</b>Оглянулся с&nbsp;порога. Одна линза красная, другая синяя.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -312,33 +313,33 @@
     <p class="lead">Живьём снимаем то, что человек делает лучше машины: лицо, руки, пение. Всё, что в&nbsp;павильоне стоит миллионы или невозможно вовсе, делает технология NEYRA.</p>
 
     <div class="imp" data-reveal>
-      <figure><img src="assets/21-zrachok.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>21</s>Зрачок</b>В&nbsp;красной линзе отражается зал.</figcaption></figure>
+      <figure><img src="assets/21-zrachok.jpg" width="1920" height="1074" alt="Зрачок. В красной линзе отражается зал." loading="lazy"><figcaption><b><s>21</s>Зрачок</b>В&nbsp;красной линзе отражается зал.</figcaption></figure>
       <div class="t"><div class="n">01</div><h3>Один план без склеек — от зрачка до зала</h3><p>Клип открывается макро: зрачок сквозь красную линзу. В&nbsp;линзе отражается зал. Камера входит в&nbsp;отражение, и&nbsp;мы уже летим над сотней тысяч склонённых голов к&nbsp;одному стоящему. Непрерывный план на&nbsp;25–30 секунд.</p><div class="how">на съёмке невозможно</div></div>
     </div>
     <div class="imp" data-reveal>
-      <figure><img src="assets/22-shepot-dym.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>22</s>Шёпот как вещество</b>Чёрный дым тянет головы вниз. Вокруг него рассеивается.</figcaption></figure>
+      <figure><img src="assets/22-shepot-dym.jpg" width="1920" height="1074" alt="Шёпот как вещество. Чёрный дым тянет головы вниз. Вокруг него рассеивается." loading="lazy"><figcaption><b><s>22</s>Шёпот как вещество</b>Чёрный дым тянет головы вниз. Вокруг него рассеивается.</figcaption></figure>
       <div class="t"><div class="n">02</div><h3>Шёпот как вещество</h3><p>«Тихий шёпот гильотины» — не&nbsp;звук, а&nbsp;чёрный дым. Он ползёт по&nbsp;полу от&nbsp;рта ко&nbsp;рту, забирается по&nbsp;пальто, обвивает шеи и&nbsp;тянет головы вниз. Вокруг него дым рассеивается, как от&nbsp;жара. Это и&nbsp;есть «склоняют голову».</p><div class="how">на съёмке — месяц симуляций</div></div>
     </div>
     <div class="imp" data-reveal>
-      <figure><img src="assets/23-lezvie-skvoz.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>23</s>Лезвие сквозь него</b>Внутри нет ничего, кроме света.</figcaption></figure>
+      <figure><img src="assets/23-lezvie-skvoz.jpg" width="1920" height="1074" alt="Лезвие сквозь него. Внутри нет ничего, кроме света." loading="lazy"><figcaption><b><s>23</s>Лезвие сквозь него</b>Внутри нет ничего, кроме света.</figcaption></figure>
       <div class="t"><div class="n">03</div><h3>Лезвие проходит сквозь него</h3><p>Лезвие света опускается и&nbsp;проходит через грудь. Он не&nbsp;вздрагивает. На&nbsp;секунду мы видим его насквозь, и&nbsp;внутри нет ничего, кроме света. «И ум, и&nbsp;совесть, и&nbsp;всё, что надо» — показали, что внутри.</p><div class="how">на съёмке невозможно</div></div>
     </div>
     <div class="imp" data-reveal>
-      <figure><img src="assets/24-sol.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>24</s>Толпа из соли</b>Он один живой среди сотен статуй.</figcaption></figure>
+      <figure><img src="assets/24-sol.jpg" width="1920" height="1074" alt="Толпа из соли. Он один живой среди сотен статуй." loading="lazy"><figcaption><b><s>24</s>Толпа из соли</b>Он один живой среди сотен статуй.</figcaption></figure>
       <div class="t"><div class="n">04</div><h3>Толпа становится солью</h3><p>После прохода лезвия остальные застывают: серые пальто превращаются в&nbsp;соляные статуи с&nbsp;трещинами, с&nbsp;голов сыплется пыль. Он один живой. Когда в&nbsp;финале открывается дверь, ветер из&nbsp;неё осыпает статуи.</p><div class="how">кадр для постера</div></div>
     </div>
     <div class="imp" data-reveal>
-      <figure><img src="assets/25-stol-skvoz-zal.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>25</s>Стол через зал</b>Тёплое вытесняет холодное.</figcaption></figure>
+      <figure><img src="assets/25-stol-skvoz-zal.jpg" width="1920" height="1074" alt="Стол через зал. Тёплое вытесняет холодное." loading="lazy"><figcaption><b><s>25</s>Стол через зал</b>Тёплое вытесняет холодное.</figcaption></figure>
       <div class="t"><div class="n">05</div><h3>Стол растёт сквозь зал</h3><p>Дверь из&nbsp;зала открывается, и&nbsp;стол из&nbsp;дома вытягивается через весь зал, на&nbsp;километр. За&nbsp;ним садятся те, кто прикроет спину. Статуи остаются по&nbsp;тёмным краям. Один план сверху: стол как река света.</p><div class="how">на съёмке невозможно</div></div>
     </div>
     <div class="imp" data-reveal>
-      <figure><img src="assets/26-molodoy.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>26</s>Он в тридцать напротив</b>«Пока я жив и со мною правда».</figcaption></figure>
+      <figure><img src="assets/26-molodoy.jpg" width="1920" height="1074" alt="Он в тридцать напротив. Пока я жив и со мною правда." loading="lazy"><figcaption><b><s>26</s>Он в тридцать напротив</b>«Пока я жив и со мною правда».</figcaption></figure>
       <div class="t"><div class="n">06</div><h3>Он в тридцать напротив себя</h3><p>За&nbsp;столом напротив сидит он же, лет тридцати. Молча. «Пока я жив и&nbsp;со&nbsp;мною правда» — правда сидит напротив. Самый сильный кадр клипа. Делается только по&nbsp;согласованию с&nbsp;артистом и&nbsp;по&nbsp;его архивным фотографиям.</p><div class="how">по согласованию с артистом</div></div>
     </div>
 
     <div class="frames" style="margin-top:clamp(56px,7vw,96px)">
-      <figure><img src="assets/27-portret.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>27</s>Портрет</b>Поверх очков. Левая линза красная, правая синяя.</figcaption></figure>
-      <figure><img src="assets/28-mikrofon.jpg" width="1920" height="1074" alt="" loading="lazy"><figcaption><b><s>28</s>У микрофона</b>То, что снимаем живьём: чёрный фон, нота, рука.</figcaption></figure>
+      <figure><img src="assets/27-portret.jpg" width="1920" height="1074" alt="Портрет. Поверх очков. Левая линза красная, правая синяя." loading="lazy"><figcaption><b><s>27</s>Портрет</b>Поверх очков. Левая линза красная, правая синяя.</figcaption></figure>
+      <figure><img src="assets/28-mikrofon.jpg" width="1920" height="1074" alt="У микрофона. То, что снимаем живьём: чёрный фон, нота, рука." loading="lazy"><figcaption><b><s>28</s>У микрофона</b>То, что снимаем живьём: чёрный фон, нота, рука.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -407,8 +408,8 @@
   </div>
 </footer>
 
-<div class="lbox" id="lbox" role="dialog" aria-label="Просмотр кадра">
-  <img id="lbimg" src="" alt="">
+<div class="lbox" id="lbox" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
+  <img id="lbimg" alt="">
   <div class="lcap" id="lbcap"></div>
 </div>
 <button class="lbtn lprev" id="lbprev" aria-label="Предыдущий">‹</button>
@@ -455,9 +456,10 @@
     cp.innerHTML="<b>"+(cur+1)+" / "+items.length+"</b>"+items[cur].cap}
   function setOpen(v){open=v;box.classList.toggle("on",v);
     bp.style.display=bn.style.display=bc.style.display=v?"block":"none";
-    document.body.style.overflow=v?"hidden":""}
+    document.body.style.overflow=v?"hidden":"";if(!v&&figs[cur])figs[cur].focus()}
   setOpen(false);
-  figs.forEach(function(f,i){f.addEventListener("click",function(){show(i);setOpen(true)})});
+  figs.forEach(function(f,i){f.tabIndex=0;f.setAttribute("role","button");f.addEventListener("click",function(){show(i);setOpen(true)});
+    f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(i);setOpen(true);bc.focus()}})});
   bp.addEventListener("click",function(){show(cur-1)});
   bn.addEventListener("click",function(){show(cur+1)});
   bc.addEventListener("click",function(){setOpen(false)});
