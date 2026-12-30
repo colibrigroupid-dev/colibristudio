@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Сколько стоит ролик: расчёт по шагам</title>
+<meta name="description" content="Два вертикальных ролика с живыми планами: расход по счетам, время, брак и расчёт на поток.">
+<meta property="og:title" content="Сколько стоит ролик: расчёт по шагам">
+<meta property="og:description" content="Два ролика 30 декабря 2026: 1,55 $ платной генерации за ролик. Весь расход по шагам и расчёт на поток.">
+<meta property="og:image" content="https://colibristudio.ai/roliki-ceny-6809c155/og.jpg">
+<meta name="theme-color" content="#0d2229">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: oklch(0.21 0.035 218);
+  --bg-2: oklch(0.25 0.038 218);
+  --line: oklch(0.37 0.035 218);
+  --text: oklch(0.95 0.012 90);
+  --muted: oklch(0.77 0.03 210);
+  --gold: oklch(0.82 0.13 85);
+  --paper: oklch(0.955 0.022 92);
+  --ink: oklch(0.24 0.04 225);
+  --ink-2: oklch(0.44 0.035 225);
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --section: clamp(4rem, 9vw, 8.5rem);
+  --step--1: clamp(0.83rem, 0.80rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.2rem, 1.08rem + 0.6vw, 1.55rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.4vw, 3.3rem);
+  --step-4: clamp(2.5rem, 1.5rem + 5vw, 5.2rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+*{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{ margin: 0; background: var(--bg); color: var(--text); font: 400 var(--step-0)/1.55 Onest, system-ui, sans-serif; }
+::selection{ background: var(--gold); color: var(--ink); }
+:focus-visible{ outline: 2px solid var(--gold); outline-offset: 3px; }
+.wrap{ width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
+h1, h2, h3{ line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; margin: 0; font-weight: 800; }
+h1{ font-size: var(--step-4); }
+h2{ font-size: var(--step-3); }
+h3{ font-size: var(--step-1); letter-spacing: -0.01em; line-height: 1.2; }
+p{ margin: 0; max-width: 64ch; text-wrap: pretty; }
+.lead{ font-size: var(--step-1); line-height: 1.4; color: var(--muted); max-width: 46ch; }
+.mono, .num{ font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.gold{ color: var(--gold); }
+section{ padding-block: var(--section); }
+section + section{ border-top: 1px solid var(--line); }
+.sec-head{ display: grid; gap: 1.1rem; align-content: start; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.sec-head p{ color: var(--muted); }
+
+/* первый экран */
+.hero{ padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 5rem); }
+.hero__meta{ font-size: var(--step--1); color: var(--muted); letter-spacing: .04em; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hero__grid{ display: grid; gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.hero h1 span{ display: block; }
+.hero .lead{ margin-top: 1.5rem; }
+@media (min-width: 900px){ .hero__grid{ grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+/* чек */
+.chek{ background: var(--paper); color: var(--ink); padding: 1.6rem 1.4rem 2.4rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.92rem; line-height: 1.45; max-width: 27rem; justify-self: end; width: 100%; transform: rotate(-1.2deg); box-shadow: 14px 18px 0 oklch(0.16 0.03 218);
+  --z: 12px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) / 2 + 1px) no-repeat; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--z) 51% repeat-x, linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) / 2 + 1px) no-repeat; }
+.chek__top{ text-align: center; font-weight: 700; letter-spacing: .08em; }
+.chek__sub{ text-align: center; color: var(--ink-2); font-size: .8rem; margin-bottom: .9rem; }
+.chek dl{ margin: 0; border-top: 1px dashed var(--ink-2); padding-top: .7rem; }
+.chek .row{ display: flex; align-items: baseline; gap: .5rem; padding: .16rem 0; }
+.chek dt{ flex: 1 1 auto; min-width: 0; }
+.chek dd{ margin: 0; flex: none; font-weight: 500; }
+.chek .zero dd{ color: var(--ink-2); }
+.chek .sum{ border-top: 1px dashed var(--ink-2); margin-top: .7rem; padding-top: .7rem; font-weight: 700; }
+.chek .big{ font-size: 1.7rem; line-height: 1.1; letter-spacing: -0.03em; padding-top: .5rem; }
+.chek .tg{ color: var(--ink-2); justify-content: flex-end; font-size: .85rem; }
+.chek__note{ margin-top: .9rem; color: var(--ink-2); font-size: .78rem; line-height: 1.4; }
+@media (max-width: 899px){ .chek{ justify-self: start; transform: rotate(-0.6deg); box-shadow: 8px 10px 0 oklch(0.16 0.03 218); } }
+
+/* ролики */
+.roliki{ display: grid; gap: clamp(1.5rem, 4vw, 4rem); grid-template-columns: repeat(2, minmax(0, 400px)); justify-content: start; align-items: start; }
+.rolik{ margin: 0; display: grid; gap: 1rem; max-width: 400px; }
+.rolik:nth-child(2){ margin-top: clamp(0rem, 6vw, 5rem); }
+.rolik video{ width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; background: #000; border-radius: 6px; }
+.rolik figcaption{ display: grid; gap: .35rem; }
+.rolik figcaption .mono{ font-size: var(--step--1); color: var(--muted); }
+@media (max-width: 560px){ .roliki{ grid-template-columns: 1fr; } .rolik{ max-width: 330px; } .rolik:nth-child(2){ margin-top: 0; justify-self: end; } }
+
+/* шаги */
+.shagi{ list-style: none; margin: 0; padding: 0; counter-reset: s; border-top: 1px solid var(--line); }
+.shag{ counter-increment: s; display: grid; gap: .5rem 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); grid-template-columns: 2.2rem minmax(0, 1fr); }
+.shag::before{ content: counter(s); font: 500 var(--step-0) "JetBrains Mono", monospace; color: var(--gold); padding-top: .15rem; }
+.shag__body{ display: grid; gap: .45rem; }
+.shag__body p{ color: var(--muted); }
+.ceny{ grid-column: 2; display: grid; gap: .25rem; font-family: "JetBrains Mono", monospace; font-size: .95rem; }
+.ceny div{ display: flex; gap: .8rem; justify-content: space-between; border-bottom: 1px dotted var(--line); padding-bottom: .2rem; }
+.ceny span:first-child{ color: var(--muted); }
+.ceny b{ font-weight: 500; white-space: nowrap; }
+@media (max-width: 560px){
+  .shag{ grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: .6rem; }
+  .ceny div{ display: grid; gap: .1rem; justify-content: start; }
+  .ceny b{ white-space: normal; }
+}
+@media (min-width: 900px){
+  .shag{ grid-template-columns: 2.2rem minmax(0, 6fr) minmax(0, 5fr); align-items: start; }
+  .ceny{ grid-column: 3; }
+}
+
+/* варианты оживления */
+.var{ display: grid; gap: 0; border-top: 1px solid var(--line); }
+.var__row{ display: grid; gap: .4rem 2rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.var__row p{ color: var(--muted); }
+.var__nums{ display: flex; gap: 2.2rem; flex-wrap: wrap; font-family: "JetBrains Mono", monospace; }
+.var__nums div{ display: grid; }
+.var__nums b{ font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; }
+.var__nums span{ font-size: var(--step--1); color: var(--muted); font-family: Onest, sans-serif; }
+.var__row.nash b{ color: var(--gold); }
+@media (min-width: 900px){ .var__row{ grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.metka{ display: inline-block; font: 500 .72rem/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; border: 1px solid currentColor; padding: .28rem .45rem; border-radius: 3px; color: var(--muted); vertical-align: .15em; margin-left: .4rem; white-space: nowrap; }
+.metka.f{ color: var(--gold); }
+
+/* две колонки текста */
+.dva{ display: grid; gap: clamp(2rem, 4vw, 4rem); }
+@media (min-width: 900px){ .dva{ grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.spisok{ list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.spisok li{ display: grid; gap: .35rem; padding-left: 1.2rem; border-left: 1px solid var(--line); }
+.spisok p{ color: var(--muted); }
+
+/* таблица потока */
+.tabl{ width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: .95rem; }
+.tabl th, .tabl td{ text-align: right; padding: .75rem 0 .75rem 1rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabl th:first-child, .tabl td:first-child{ text-align: left; padding-left: 0; white-space: normal; font-family: Onest, sans-serif; }
+.tabl thead th{ font: 500 var(--step--1) Onest, sans-serif; color: var(--muted); }
+.tabl tfoot td{ font-weight: 700; color: var(--gold); border-bottom: 0; }
+.tabl small{ display: block; color: var(--muted); font: 400 .8rem/1.35 Onest, sans-serif; }
+@media (max-width: 560px){ .tabl{ font-size: .82rem; } .tabl th, .tabl td{ padding-left: .55rem; } }
+
+.net{ columns: 2 16rem; column-gap: 3rem; padding: 0; margin: 0; list-style: none; color: var(--muted); }
+.net li{ break-inside: avoid; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+footer{ padding-block: 2.5rem 4rem; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); }
+.js [data-reveal]{ opacity: 0; transform: translateY(20px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.js [data-reveal].in{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){ .js [data-reveal]{ opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="hero__meta mono">РАСЧЁТ ДЛЯ ПАРТНЁРОВ · 30.12.2026</p>
+    <div class="hero__grid">
+      <div>
+        <h1><span>Ролик на 70&nbsp;секунд.</span> <span class="gold">1,55&nbsp;$ платной генерации.</span></h1>
+        <p class="lead">30&nbsp;декабря мы сделали два вертикальных ролика, в&nbsp;которых движется каждый план. Здесь весь расход по&nbsp;счетам, время, брак и&nbsp;расчёт на&nbsp;поток. Работа людей в&nbsp;эти цифры не&nbsp;входит.</p>
+      </div>
+      <div class="chek" aria-label="Чек: расход на два ролика">
+        <div class="chek__top">ДВА РОЛИКА</div>
+        <div class="chek__sub">71 с и 68 с · 9:16 · 30.12.2026</div>
+        <dl>
+          <div class="row zero"><dt>Сюжет и факты*</dt><dd>0,00</dd></div>
+          <div class="row zero"><dt>Рисунки и листы героев, 44*</dt><dd>0,00</dd></div>
+          <div class="row"><dt>Голос диктора</dt><dd>0,34</dd></div>
+          <div class="row"><dt>Музыка и шумы</dt><dd>0,37</dd></div>
+          <div class="row"><dt>Оживление, вся съёмка</dt><dd>2,39</dd></div>
+          <div class="row zero"><dt>Сборка на своём компьютере</dt><dd>0,00</dd></div>
+          <div class="row sum"><dt>ИТОГО</dt><dd>3,10 $</dd></div>
+          <div class="row big"><dt>РОЛИК В СРЕДНЕМ</dt><dd>1,55 $</dd></div>
+          <div class="row tg"><dd>707 ₸ по курсу 456,13</dd></div>
+        </dl>
+        <p class="chek__note">* Сделано в&nbsp;подписках, отдельного счёта нет. На&nbsp;потоке эти шаги платные, цены ниже.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Что получилось</h2>
+      <p>Оба ролика собраны из&nbsp;рисунков. Каждый рисунок оживлён отдельным клипом, голос, музыка и&nbsp;шумы записаны отдельно, титры наложены при сборке. Это четвёртые черновики, до&nbsp;публикации они ещё не&nbsp;дошли.</p>
+    </div>
+    <div class="roliki">
+      <figure class="rolik" data-reveal>
+        <video controls playsinline preload="none" poster="kz-poster.jpg" width="720" height="1280">
+          <source src="kz.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <h3>Почему Казахстан взялся за ИИ</h3>
+          <span class="mono">71 с · 24 рисунка · 31 клип</span>
+          <p>Ведущий в&nbsp;золотой маске, кинематографичная картинка. Каждая цифра в&nbsp;кадре проверена по&nbsp;первоисточнику.</p>
+        </figcaption>
+      </figure>
+      <figure class="rolik" data-reveal>
+        <video controls playsinline preload="none" poster="pr-poster.jpg" width="720" height="1280">
+          <source src="pr.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <h3>Привычка за 21 день</h3>
+          <span class="mono">68 с · 18 рисунков · 25 клипов</span>
+          <p>Цветные рисованные кадры в&nbsp;духе комикса. Откуда взялось число 21 и&nbsp;что показали исследования.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Семь шагов и&nbsp;цена каждого</h2>
+      <p>Слева то, что списано за&nbsp;два ролика. Справа цена того&nbsp;же шага на&nbsp;потоке, если подписок не&nbsp;хватит и&nbsp;каждый запрос платный. <span class="metka f">счёт</span> значит списание по&nbsp;счёту, <span class="metka">расчёт</span> значит умножение замера на&nbsp;прайс, <span class="metka">оценка</span> значит допущение.</p>
+    </div>
+    <ol class="shagi">
+      <li class="shag">
+        <div class="shag__body"><h3>Сюжет и&nbsp;проверка фактов</h3><p>Текст диктора и&nbsp;паспорт фактов: каждое число открыто на&nbsp;странице первоисточника.</p></div>
+        <div class="ceny"><div><span>два ролика</span><b>0 $, в подписке</b></div><div><span>на потоке, ролик</span><b>от 0,79 до 1,17 $ <span class="metka">оценка</span></b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Герои</h3><p>Листы героя: по&nbsp;ним герой остаётся тем&nbsp;же во&nbsp;всех кадрах.</p></div>
+        <div class="ceny"><div><span>два ролика</span><b>0 $, в подписке</b></div><div><span>на потоке, лист</span><b>от 0,05 до 0,10 $ <span class="metka">расчёт</span></b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Рисунки</h3><p>По&nbsp;одному рисунку на&nbsp;мысль, 24 и&nbsp;18 рисунков. Руки и&nbsp;лица проверяем на&nbsp;рисунке, до&nbsp;оживления: ошибку рисунка клип не&nbsp;исправит.</p></div>
+        <div class="ceny"><div><span>два ролика, 42 рисунка</span><b>0 $, в подписке</b></div><div><span>на потоке, 21 рисунок и лист героя</span><b>от 1,16 до 2,24 $ <span class="metka">расчёт</span></b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Голос</h3><p>Диктор читает текст одним дублем. По&nbsp;записи выверяются склейки и&nbsp;титры.</p></div>
+        <div class="ceny"><div><span>два ролика</span><b>0,34 $ <span class="metka f">счёт</span></b></div><div><span>ролик, в среднем</span><b>0,17 $</b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Музыка и&nbsp;шумы</h3><p>Своя мелодия на&nbsp;каждый ролик и&nbsp;шумы под действие в&nbsp;кадре.</p></div>
+        <div class="ceny"><div><span>два ролика</span><b>0,37 $ <span class="metka f">счёт</span></b></div><div><span>ролик, в среднем</span><b>0,19 $</b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Оживление</h3><p>Каждый рисунок превращается в&nbsp;клип от&nbsp;3 до&nbsp;5 секунд. Открытая видеомодель на&nbsp;арендованной видеокарте: платим за&nbsp;часы машины, а&nbsp;не&nbsp;за&nbsp;секунды видео.</p></div>
+        <div class="ceny"><div><span>два ролика, вся съёмка</span><b>2,39 $ <span class="metka f">счёт</span></b></div><div><span>ролик, в среднем</span><b>1,20 $</b></div></div>
+      </li>
+      <li class="shag">
+        <div class="shag__body"><h3>Сборка</h3><p>Монтаж, титры, карточки с&nbsp;цифрами и&nbsp;сведение звука на&nbsp;своём компьютере.</p></div>
+        <div class="ceny"><div><span>два ролика</span><b>0 $</b></div><div><span>ролик</span><b>0 $</b></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Оживление: три способа</h2>
+      <p>Самый дорогой шаг ролика. Основная очередь съёмки: 62 клипа, из&nbsp;них 6 пересъёмок. В&nbsp;счёт аренды вошли ещё три пробных клипа и&nbsp;одна прерванная попытка.</p>
+    </div>
+    <div class="var">
+      <div class="var__row">
+        <div><h3>У поставщика генерации <span class="metka">расчёт</span></h3><p>Платим за&nbsp;каждую секунду клипа, самый короткий заказ 4&nbsp;секунды. Не&nbsp;заказывали: цена посчитана по&nbsp;прайсу и&nbsp;длинам наших клипов.</p></div>
+        <div class="var__nums"><div><b>от 22,63 до 28,28 $</b><span>за 62 клипа, со скидкой площадки и без неё</span></div><div><b>0,41 $</b><span>клип 4 секунды без скидки</span></div></div>
+      </div>
+      <div class="var__row nash">
+        <div><h3>Одна арендованная машина <span class="metka f">счёт</span></h3><p>Так сняты оба ролика. Одна видеокарта считает клипы по&nbsp;очереди, 0,73&nbsp;$ в&nbsp;час. В&nbsp;этой съёмке машина была готова через 3&nbsp;минуты после включения.</p></div>
+        <div class="var__nums"><div><b>2,39 $</b><span>вся аренда: 62 клипа и пробы</span></div><div><b>3 ч 19 мин</b><span>от включения до выключения</span></div><div><b>0,05 $</b><span>клип 5 секунд, расчёт по времени</span></div></div>
+      </div>
+      <div class="var__row">
+        <div><h3>Четыре машины сразу <span class="metka">расчёт</span></h3><p>Тот&nbsp;же счёт делится на&nbsp;четыре очереди. По&nbsp;расчёту денег уходит почти столько&nbsp;же, а&nbsp;съёмка идёт в&nbsp;3,8 раза быстрее. На&nbsp;практике не&nbsp;проверяли; свободные карты есть не&nbsp;всегда.</p></div>
+        <div class="var__nums"><div><b>2,28 $</b><span>за 62 клипа</span></div><div><b>47 мин</b><span>две машины: 1 ч 31 мин и 2,20 $</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap dva">
+    <div class="sec-head">
+      <h2>Что ускоряет и&nbsp;что съедает деньги</h2>
+      <p>Выводы одной съёмки, 30.12.2026. Это один день и&nbsp;два ролика: на&nbsp;потоке числа уточним.</p>
+    </div>
+    <ul class="spisok">
+      <li><h3>Несколько машин вместо одной</h3><p>По&nbsp;расчёту цена растёт на&nbsp;5&nbsp;%, время падает с&nbsp;трёх часов до&nbsp;47 минут. Следующую съёмку запускаем сразу на&nbsp;трёх или четырёх и&nbsp;проверим это.</p></li>
+      <li><h3>Клип по&nbsp;длине плана</h3><p>План живёт на&nbsp;экране в&nbsp;среднем две секунды. Клип на&nbsp;3 секунды считается 2&nbsp;минуты, на&nbsp;5 секунд 4&nbsp;минуты. Трёхсекундных у&nbsp;нас было 25 из&nbsp;62.</p></li>
+      <li><h3>Крупный план отдельным клипом</h3><p>Если камера наезжает на&nbsp;деталь, деталь снимаем заново, а&nbsp;не&nbsp;увеличиваем общий план: иначе картинка мылится. Таких клипов было 15 из&nbsp;56.</p></li>
+      <li><h3>Пересняли каждый девятый клип</h3><p>Шесть пересъёмок из&nbsp;56: лишние предметы за&nbsp;спиной героя, рука без контура, полоса в&nbsp;небе, дорисованные пометки в&nbsp;календаре. Машинное время всех пересъёмок по&nbsp;расчёту 18&nbsp;центов.</p></li>
+      <li><h3>Надписи и&nbsp;сетки модель дорисовывает</h3><p>Календарь с&nbsp;галочками она портила и&nbsp;после пересъёмки. Такие места закрываем исходным рисунком поверх клипа, без новой генерации.</p></li>
+      <li><h3>Чего клип не&nbsp;умеет</h3><p>Размер 720×1280, длина до&nbsp;5 секунд, без звука. Говорящего героя так не&nbsp;снимали: клипы немые.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>На потоке</h2>
+      <p>Когда роликов десятки, подписок может не&nbsp;хватить: считаем, что сюжет и&nbsp;рисунки тоже становятся платными запросами. Генерация одного ролика, в&nbsp;котором оживлён каждый план.</p>
+    </div>
+    <table class="tabl">
+      <thead><tr><th>Шаг</th><th>Ролик, $</th><th>30 в месяц</th><th>90 в месяц</th></tr></thead>
+      <tbody>
+        <tr><td>Сюжет и проверка фактов<small>оценка</small></td><td>0,79…1,17</td><td>24…35</td><td>71…105</td></tr>
+        <tr><td>Рисунки: 21 и лист героя<small>расчёт по цене картинки</small></td><td>1,16…2,24</td><td>35…67</td><td>104…202</td></tr>
+        <tr><td>Голос, музыка и шумы<small>среднее двух роликов</small></td><td>0,36</td><td>11</td><td>32</td></tr>
+        <tr><td>Оживление всех планов<small>среднее двух роликов</small></td><td>1,20</td><td>36</td><td>108</td></tr>
+      </tbody>
+      <tfoot><tr><td>Генерация</td><td>3,50…4,96</td><td>105…149</td><td>315…447</td></tr></tfoot>
+    </table>
+    <p style="margin-top:1rem;color:var(--muted);font-size:var(--step--1)">Строки округлены, итог посчитан по&nbsp;точным числам.</p>
+    <p style="margin-top:2rem;color:var(--muted)">Для сравнения, рынок на&nbsp;30.12.2026. В&nbsp;Казахстане ролик от&nbsp;минуты продают по&nbsp;25&nbsp;000&nbsp;₸ в&nbsp;пакете из&nbsp;20 и&nbsp;по&nbsp;30&nbsp;000&nbsp;₸ в&nbsp;пакете из&nbsp;10 (go-work.kz), в&nbsp;России ролик до&nbsp;60 секунд по&nbsp;4&nbsp;633&nbsp;₽ при 30 роликах в&nbsp;месяц (mediabanda.ru). Это цены готового ролика с&nbsp;работой людей и&nbsp;прибылью продавца. Наши 1&nbsp;600…2&nbsp;260&nbsp;₸ за&nbsp;ролик это только генерация, напрямую сравнивать их нельзя.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap dva">
+    <div class="sec-head">
+      <h2>Чего в&nbsp;этих цифрах нет</h2>
+      <p>По&nbsp;оценке расчёта завода человек тратит на&nbsp;ролик 18&nbsp;минут: читает текст, смотрит рисунки и&nbsp;говорит «да» на&nbsp;каждом шаге. При полной цене часа 12,8&nbsp;$ это около 3,8&nbsp;$, столько&nbsp;же, сколько вся генерация.</p>
+    </div>
+    <ul class="net">
+      <li>Работа людей: редактор, проверка, правки заказчика</li>
+      <li>Подписки, в&nbsp;которых написан сюжет и&nbsp;нарисованы кадры</li>
+      <li>Сервис публикаций в&nbsp;соцсети</li>
+      <li>Налоги и&nbsp;приём оплаты</li>
+      <li>Реклама и&nbsp;продвижение</li>
+      <li>Разработка и&nbsp;запуск самой линии</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Colibri Studio · расчёт от 30.12.2026 · цены в долларах США, курс 456,13 ₸ (Нацбанк РК на 29.12.2026)</div></footer>
+<script>
+document.documentElement.classList.add('js');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+document.querySelectorAll('video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('video').forEach(o => { if (o !== v) o.pause(); })));
+</script>
+</body>
+</html>
