@@ -136,6 +136,8 @@ section + section{ border-top: 1px solid var(--line); }
 .tabl small{ display: block; color: var(--muted); font: 400 .8rem/1.35 Onest, sans-serif; }
 @media (max-width: 560px){ .tabl{ font-size: .82rem; } .tabl th, .tabl td{ padding-left: .55rem; } }
 
+.tabl-wrap{ overflow-x: auto; }
+.tabl tfoot tr + tr td{ color: var(--text, inherit); font-weight: 500; border-top: 1px solid var(--line); }
 .net{ columns: 2 16rem; column-gap: 3rem; padding: 0; margin: 0; list-style: none; color: var(--muted); }
 .net li{ break-inside: avoid; padding: .55rem 0; border-bottom: 1px solid var(--line); }
 footer{ padding-block: 2.5rem 4rem; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); }
@@ -153,7 +155,7 @@ footer{ padding-block: 2.5rem 4rem; color: var(--muted); font-size: var(--step--
     <div class="hero__grid">
       <div>
         <h1><span>Ролик на 70&nbsp;секунд.</span> <span class="gold">1,55&nbsp;$ платной генерации.</span></h1>
-        <p class="lead">30&nbsp;декабря мы сделали два вертикальных ролика, в&nbsp;которых движется каждый план. Здесь весь расход по&nbsp;счетам, время, брак и&nbsp;расчёт на&nbsp;поток. Работа людей в&nbsp;эти цифры не&nbsp;входит.</p>
+        <p class="lead">30&nbsp;декабря мы сделали два вертикальных ролика, в&nbsp;которых движется каждый план. Здесь весь расход по&nbsp;счетам, время, брак и&nbsp;расчёт на&nbsp;поток: от&nbsp;одного канала до&nbsp;ста. Работа людей в&nbsp;эти цифры не&nbsp;входит.</p>
       </div>
       <div class="chek" aria-label="Чек: расход на два ролика">
         <div class="chek__top">ДВА РОЛИКА</div>
@@ -306,6 +308,73 @@ footer{ padding-block: 2.5rem 4rem; color: var(--muted); font-size: var(--step--
   </div>
 </section>
 
+<!-- sto:nachalo -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Сто каналов: 9&nbsp;000 роликов в&nbsp;месяц</h2>
+      <p>100 каналов по&nbsp;90 роликов. Линии такого размера у&nbsp;нас ещё нет: это предварительная оценка по&nbsp;замерам двух роликов и&nbsp;по&nbsp;допущениям о&nbsp;времени человека. Минуты людей, работу двадцати видеокарт сразу и&nbsp;тарифы сервисов на&nbsp;таком объёме никто не&nbsp;мерил: первая проба их уточнит.</p>
+    </div>
+    <div class="var">
+      <div class="var__row">
+        <div><h3>Что это значит для машин <span class="metka">расчёт</span></h3><p>Те&nbsp;же замеры, умноженные на&nbsp;9&nbsp;000. Видеокарт нужно 19 при идеальной загрузке и&nbsp;21 по&nbsp;времени нашей пробы; параллельную работу стольких машин мы не&nbsp;проверяли.</p></div>
+        <div class="var__nums"><div><b>198 000</b><span>рисунков в месяц</span></div><div><b>279 000</b><span>клипов в месяц</span></div><div><b>19…21</b><span>видеокарт круглосуточно</span></div></div>
+      </div>
+    </div>
+    <h3 style="margin-top:clamp(2.5rem,5vw,4rem)">Кто что делает <span class="metka">оценка</span></h3>
+    <p style="margin:.6rem 0 1.5rem;color:var(--muted)">Нейросеть пишет, рисует и&nbsp;снимает сама. Человек на&nbsp;каждом шаге смотрит и&nbsp;говорит «да» или возвращает на&nbsp;переделку: 18 минут на&nbsp;ролик, 130 полезных часов в&nbsp;месяц на&nbsp;человека.</p>
+    <div class="tabl-wrap"><table class="tabl">
+      <thead><tr><th>Роль</th><th>Минут на&nbsp;ролик</th><th>Роликов в&nbsp;день</th><th>В&nbsp;месяц</th><th>Людей</th></tr></thead>
+      <tbody>
+        <tr><td>Редактор сценария<small>читает текст диктора, сверяет источники</small></td><td>6,0</td><td>59</td><td>1 300</td><td>7</td></tr>
+        <tr><td>Редактор кадра<small>смотрит листы рисунков, пробный клип и все клипы</small></td><td>5,5</td><td>64</td><td>1 418</td><td>7</td></tr>
+        <tr><td>Выпускающий<small>слушает голос, смотрит готовый ролик, ставит пометки</small></td><td>6,5</td><td>55</td><td>1 200</td><td>8</td></tr>
+        <tr><td>Ведущий каналов<small>настройка канала, разбор остановленных выпусков: 15 часов на канал в месяц</small></td><td></td><td></td><td>8,7 канала</td><td>12</td></tr>
+        <tr><td>Старший смены<small>один на десять человек</small></td><td></td><td></td><td></td><td>4</td></tr>
+        <tr><td>Руководитель производства и техник линии<small>видеокарты, очередь, сбои</small></td><td></td><td></td><td></td><td>2</td></tr>
+      </tbody>
+      <tfoot><tr><td>Команда</td><td>18</td><td></td><td></td><td>40</td></tr></tfoot>
+    </table></div>
+    <p style="margin-top:1rem;color:var(--muted);font-size:var(--step--1)">Числа в&nbsp;таблице это потолок: человек занят все 130 часов. Если один креатор ведёт каналы целиком, от&nbsp;сюжета до&nbsp;разбора остановок, на&nbsp;канал уходит 42 часа в&nbsp;месяц: это 3 канала, 279 роликов в&nbsp;месяц, около 13 в&nbsp;день.</p>
+
+    <h3 style="margin-top:clamp(2.5rem,5vw,4rem)">Месяц в&nbsp;деньгах: три взгляда <span class="metka">оценка</span></h3>
+    <p style="margin:.6rem 0 1.5rem;color:var(--muted)">Главное неизвестное это минуты человека на&nbsp;ролик, поэтому взглядов три. Цены в&nbsp;долларах.</p>
+    <div class="tabl-wrap"><table class="tabl">
+      <thead><tr><th></th><th>Лучший</th><th>Базовый</th><th>Осторожный</th></tr></thead>
+      <tbody>
+        <tr><td>Минут человека на&nbsp;ролик</td><td>12</td><td>18</td><td>40</td></tr>
+        <tr><td>Людей в&nbsp;команде</td><td>24</td><td>40</td><td>89</td></tr>
+        <tr><td>Креатор на&nbsp;руки в&nbsp;месяц<small>500&nbsp;000&nbsp;₸; 1&nbsp;500&nbsp;$; 180&nbsp;000&nbsp;₽</small></td><td>1 096</td><td>1 500</td><td>2 186</td></tr>
+        <tr><td>Оплата людей<small>с отчислениями 11&nbsp;%</small></td><td>33 280</td><td>70 407</td><td>215 193</td></tr>
+        <tr><td>Генерация<small>3,50; 4,23; 4,96&nbsp;$ за&nbsp;ролик</small></td><td>31 475</td><td>38 066</td><td>44 656</td></tr>
+        <tr><td>Сервисы<small>публикации, хранение, сервер; тарифа на&nbsp;27&nbsp;000 публикаций не&nbsp;знаем</small></td><td>875</td><td>875</td><td>875</td></tr>
+        <tr><td>Запас 10&nbsp;%</td><td>6 563</td><td>10 935</td><td>26 072</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>Себестоимость месяца</td><td>72 192</td><td>120 283</td><td>286 797</td></tr>
+        <tr><td>Один ролик, $</td><td>8,02</td><td>13,36</td><td>31,87</td></tr>
+        <tr><td>Один ролик, ₸</td><td>3 659</td><td>6 096</td><td>14 535</td></tr>
+        <tr><td>Один канал в&nbsp;месяц, $</td><td>722</td><td>1 203</td><td>2 868</td></tr>
+      </tfoot>
+    </table></div>
+    <p style="margin-top:2rem;color:var(--muted)">В&nbsp;базовом взгляде 64&nbsp;% расходов это люди. Одна лишняя минута человека на&nbsp;ролик это 150 часов в&nbsp;месяц, около 1 900&nbsp;$.</p>
+
+    <h3 style="margin-top:clamp(2.5rem,5vw,4rem)">Цена для заказчика <span class="metka">оценка</span></h3>
+    <p style="margin:.6rem 0 1.5rem;color:var(--muted)">Себестоимость, делённая на&nbsp;0,56: маржа 40&nbsp;% и&nbsp;налог 4&nbsp;%. Оба числа рабочие, их назначает владелец. Это прямая продажа: комиссия за&nbsp;оплату картой или доля сети продаж цену поднимают.</p>
+    <div class="tabl-wrap"><table class="tabl">
+      <thead><tr><th></th><th>Лучший</th><th>Базовый</th><th>Осторожный</th></tr></thead>
+      <tbody>
+        <tr><td>Все 100 каналов в&nbsp;месяц, $</td><td>128 915</td><td>214 790</td><td>512 138</td></tr>
+        <tr><td>Один канал, 90 роликов, $</td><td>1 289</td><td>2 148</td><td>5 121</td></tr>
+        <tr><td>Один канал, ₸</td><td>588 019</td><td>979 723</td><td>2 336 014</td></tr>
+      </tbody>
+      <tfoot><tr><td>Один ролик, ₸</td><td>6 534</td><td>10 886</td><td>25 956</td></tr></tfoot>
+    </table></div>
+    <p style="margin-top:2rem;color:var(--muted)">Рынок Казахстана на&nbsp;30.12.2026 продаёт ролик по&nbsp;25&nbsp;000&nbsp;₸ в&nbsp;пакете из&nbsp;20. Пакетов по&nbsp;90 роликов в&nbsp;месяц на&nbsp;рынке мы не&nbsp;нашли, спрос на&nbsp;сто таких каналов не&nbsp;проверен.</p>
+  </div>
+</section>
+<!-- sto:konec -->
+
 <section>
   <div class="wrap dva">
     <div class="sec-head">
@@ -319,6 +388,8 @@ footer{ padding-block: 2.5rem 4rem; color: var(--muted); font-size: var(--step--
       <li>Налоги и&nbsp;приём оплаты</li>
       <li>Реклама и&nbsp;продвижение</li>
       <li>Разработка и&nbsp;запуск самой линии</li>
+      <li>Запуск канала: персона, оформление, подключение аккаунтов, запас роликов на&nbsp;два дня</li>
+      <li>Ответы зрителям и&nbsp;ведение аккаунтов</li>
     </ul>
   </div>
 </section>
