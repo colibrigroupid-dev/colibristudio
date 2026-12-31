@@ -1,92 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Соберите свой магазин</title>
-<meta name="robots" content="noindex, nofollow"><meta name="description" content="Два варианта вашего магазина и расчёт цены: выбираете товары и услуги, сумма считается сразу.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://colibristudio.ai/umm-ibrohim/"><meta property="og:title" content="Umm Ibrohim: макет магазина и калькулятор"><meta property="og:description" content="Два варианта вашего магазина и расчёт цены: выбираете товары и услуги, сумма считается сразу."><meta property="og:image" content="https://colibristudio.ai/umm-ibrohim/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231F1F'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Georgia,serif' text-anchor='middle' fill='%23D9B77E'%3EU%3C/text%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#231F1F">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Golos+Text:wght@400;500;600&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="stil.css?v=521d22f0-281554"></head><body>
-
-<div id="v-raschet">
-<header class="shapka"><div class="wrap">
-<nav class="menu l"><a href="#tovary">Товары</a><a href="#sostav">Состав</a></nav>
-<a class="logo" href="#raschet"><b>Umm<br>Ibrohim</b><i>ваш магазин</i></a>
-<nav class="menu p"><a href="#chek">Корзина</a><a href="#magazin">Макет</a><span class="yaz"><button data-ya="kk">ҚАЗ</button><button data-ya="ru">РУС</button></span></nav>
-</div></header>
-<main>
-<section class="geroj raschet"><img src="fon-raschet.jpg" alt="" width="1536" height="1024" fetchpriority="high">
-<div class="wrap"><h1>Соберите свой магазин</h1>
-<p>Выберите, сколько товаров выставить и что ещё вам нужно. Цена и предоплата посчитаются сразу.</p>
-<div class="knopki"><a class="knopka" href="#tovary">Начать расчёт</a><a class="knopka kontur" href="#oform">Посмотреть два варианта магазина</a></div></div></section>
-
-<section class="start wrap"><div class="golova"><h2>С чего начнём</h2><p>Возьмите готовый вариант, а потом добавьте или уберите любой пункт.</p></div>
-<div class="nabory" id="nabory"></div></section>
-
-<section class="krem" id="tovary"><div class="wrap dve">
-<div><h2>Сколько товаров на сайте</h2>
-<p>За каждый товар 250 ₸: это название, цена, раздел, описание и одна картинка. Начните с 200, а остальные добавите позже по той же цене.</p></div>
-<div><div class="skolko" id="skolko"></div>
-<label for="n" class="skryto">Число товаров</label><input type="range" id="n" min="100" max="600" step="50" value="200">
-<div class="gotovo"><span id="g1"></span><span id="g2"></span></div><p class="malyj" id="gt"></p></div>
-</div></section>
-
-<section id="oform" class="wrap"><div class="golova"><h2>Как будет выглядеть магазин</h2><p>Два варианта оформления. Товары, корзина и карта клуба в них одинаковые, цена тоже одна.</p></div>
-<div class="oform"><article><a href="#v1" tabindex="-1" aria-hidden="true"><img id="vk1" alt="" width="960" height="600" loading="lazy"></a><h3>Вариант 1</h3><p>Яркий: цветные плашки, крупные цены и скидки, как в больших продуктовых сетях.</p><div class="knopki"><a class="knopka kontur" href="#v1">Открыть вариант 1</a><button class="knopka" data-vid="1"></button></div></article>
-<article><a href="#v2" tabindex="-1" aria-hidden="true"><img id="vk2" alt="" width="960" height="600" loading="lazy"></a><h3>Вариант 2</h3><p>Тёплый: тёмный фон, золото и большие фотографии продуктов.</p><div class="knopki"><a class="knopka kontur" href="#v2">Открыть вариант 2</a><button class="knopka" data-vid="2"></button></div></article></div>
-<p class="malyj sred" id="vn" hidden>Сайт сейчас не в корзине. Добавьте его, и выбор попадёт в расчёт.</p></section>
-
-<section id="sostav" class="wrap"><div class="golova"><h2>Что вам нужно</h2><p>Складывайте в корзину всё, что хотите. Обязательное, например домен и сервер, добавится само.</p></div>
-<div class="raskladka"><div id="gruppy"></div>
-<aside id="chek"><div class="chek">
-<h2>Ваша корзина</h2><div class="itogo" aria-live="polite"><strong id="total"></strong><span id="pred"></span></div><ul id="lines"></ul><p id="pusto" hidden>Пока ничего не выбрано. Добавьте первый пункт.</p>
-<div id="extra"></div>
-<label for="wish">Чего не хватает в списке</label><textarea id="wish" rows="3" placeholder="Например: доставка по районам, второй магазин"></textarea>
-<a class="knopka" id="wa" target="_blank" rel="noopener">Отправить в WhatsApp</a>
-<button class="knopka kontur" id="copy">Скопировать расчёт</button><button class="tiho" id="reset">Начать заново</button>
-<textarea id="text" aria-label="Текст расчёта" readonly hidden rows="8"></textarea>
-</div></aside></div></section>
-
-<section class="tyomn"><div class="wrap dve"><div><h2>Что понадобится от вас</h2><p>Главное: фото, название и цена каждого товара. Присылайте как удобно: таблицей Excel, списком в WhatsApp или снимками ценников. Остальное зависит от того, что вы выбрали.</p></div><ul id="nado"></ul></div></section>
-
-<section class="wrap"><div class="golova"><h2>Как идёт работа</h2></div>
-<ol class="shagi"><li><b>Договор и половина суммы</b>Записываем в договор состав, цену и даты.</li>
-<li><b>Первые товары</b>Берём их из вашей группы Telegram: там уже 171 товар с картинками. Цены сверяем с вашим списком.</li>
-<li><b>Запуск и вторая половина</b>Сайт принимает заказы. Если берёте только Instagram, это день, когда аккаунт оформлен, вышли первые 30 товаров и работают автоответы.</li>
-<li><b>Остальные товары</b>Добавляем на сайт до выбранного числа без доплаты, по мере того как приходят фото и цены.</li></ol>
-<p class="malyj sred">Скидка за пакет действует при предоплате до 31 декабря 2026 года. Комиссию банка, рекламу и доставку покупателям магазин оплачивает сам. Расчёт от 28 декабря 2026 года.</p></section>
-</main>
-<a class="niz" href="#chek"><span id="niz"></span><span>Корзина</span></a>
-</div>
-
-<div id="v-magazin" hidden>
-<div class="maket"><span>Макет вашей первой страницы. Заказы пока не принимаются, скидки и бонусы показаны для примера.</span> <a href="#raschet">Вернуться к расчёту</a></div>
-<header class="yash"><div class="wrap">
-<a class="ylogo" href="#magazin"><b>Umm Ibrohim</b><i>халал дүкен</i></a>
-<div class="ypoisk"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><label class="skryto" for="q" data-t="pois"></label><input type="search" id="q"></div>
-<a class="yklub" href="#klub" data-t="mk"></a>
-<span class="yaz"><button data-ya="kk">ҚАЗ</button><button data-ya="ru">РУС</button></span>
-<button class="korz" id="korz"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="kn"></span></button>
-</div></header>
-<main>
-<section class="geroj t2"><picture><source media="(max-width:700px)" srcset="fon-magazin-tel.jpg"><img src="fon-magazin.jpg" alt="" width="1536" height="1024"></picture>
-<div class="wrap sred"><h1 data-t="h1"></h1><p data-t="lid"></p></div>
-<a class="kruzhok" href="#katalog" id="kr"><svg viewBox="0 0 160 160" aria-hidden="true"><path id="kp" d="M80 80m-64 0a64 64 0 1 1 128 0a64 64 0 1 1-128 0" fill="none"/><text><textPath href="#kp" id="krt"></textPath></text></svg><span aria-hidden="true">↓</span></a></section>
-<section class="wrap verh t1"><h1 data-t="h1"></h1>
-<div class="karusel"><div class="ban" id="ban" tabindex="0"></div><button class="str l" data-s="-1">‹</button><button class="str p" data-s="1">›</button></div>
-<div class="tochki" id="tochki" aria-hidden="true"></div>
-<div class="plitki" id="plitki"></div></section>
-<section class="wrap" id="akcii"><h2 data-t="ak"></h2><div class="setka" id="akc"></div></section>
-<section class="wrap" id="katalog"><h2 data-t="kat"></h2><div class="filtry" id="filtry"></div>
-<div class="setka" id="setka"></div><p id="net" hidden data-t="net"></p><p class="esh"><button class="kn seraya" id="esh" data-t="esh"></button></p></section>
-<section class="dast t2"><img src="t/208.jpg" alt="" width="600" height="600" loading="lazy"><div><h2 data-t="dh"></h2><p data-t="dt"></p><a class="kn zel" href="#katalog" data-r="myaso" data-t="dk"></a></div></section>
-<section class="wrap" id="klub"><div class="klub" id="kl"></div></section>
-<section class="wrap"><h2 data-t="kak"></h2><ol class="kak" id="kak"></ol></section>
-<section class="wrap" id="gde"><div class="gde"><div><h2 data-t="gde"></h2><p data-t="adr"></p></div><div class="kont"><a class="tel" href="tel:+77087627165">+7 708 762 71 65</a><a class="kn belaya" href="https://2gis.kz/almaty/firm/70000001118550634" target="_blank" rel="noopener" data-t="gis"></a></div></div></section>
-</main>
-<footer><div class="wrap"><b>Umm Ibrohim</b><span data-t="fut"></span><a href="#raschet">Собрать свой магазин</a></div></footer>
-<div class="vybor"><div class="wrap"><span id="vyt">Вариант</span><button data-ekran="1">1</button><button data-ekran="2">2</button><button class="vyb" id="vyb"></button></div></div>
-<dialog id="dlg" aria-label="Товар"></dialog>
-</div>
-<script src="dannye.js?v=521d22f0-281554"></script><script src="kk.js?v=521d22f0-281554"></script><script src="kod.js?v=521d22f0-281554"></script>
-</body></html>
+<html lang="kk"><head><meta charset="utf-8"><title>Umm Ibrohim</title>
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#231F1F">
+<meta property="og:title" content="Umm Ibrohim"><meta property="og:description" content="Құпиясөзбен ашылатын бет. Страница открывается по паролю.">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#231F1F;color:#fff;font:17px/1.45 system-ui,sans-serif}form{width:100%;max-width:360px;display:grid;gap:14px}h1{font:400 40px/1.05 Georgia,serif;margin:0 0 6px}label span{display:block;color:#cfc6ba;font-size:15px}input,button{width:100%;min-height:52px;border-radius:4px;font:inherit;padding:0 16px}input{margin-top:10px;border:1px solid #8b7f70;background:#fff;color:#231F1F}button{border:0;background:#D9B77E;color:#231F1F;font-weight:600;cursor:pointer}button:disabled{opacity:.7}:focus-visible{outline:3px solid #fff;outline-offset:2px}p{margin:0;min-height:50px;color:#ffc9b8;font-size:15px}</style></head><body>
+<form id="f"><h1>Umm Ibrohim</h1><label for="p">Құпиясөзді енгізіңіз<span>Введите пароль</span><input id="p" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label><button id="b">Ашу · Открыть</button><p id="o" role="status"></p></form>
+<script>(()=>{const $=i=>document.getElementById(i),K='umm-vhod',F='m-c84e084bc9.bin';let buf;
+const nayti=()=>{try{return localStorage.getItem(K)}catch(e){return null}},pomni=v=>{try{v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}};
+const otkryt=async p=>{p=p.toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(!buf){const r=await fetch(F);if(!r.ok)throw Error('set');buf=new Uint8Array(await r.arrayBuffer())}
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:buf.slice(0,16),iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ let d;try{d=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(16,28)},k,buf.slice(28)))}catch(e){throw Error('parol')}
+ const n=new DataView(d.buffer).getUint32(0),z=JSON.parse(new TextDecoder().decode(d.slice(4,4+n)));let i=4+n,A={};
+ for(const [f,l,t] of z.f){A[f]=URL.createObjectURL(new Blob([d.slice(i,i+l)],{type:t}));i+=l}
+ pomni(p);window.KARTINKI=A;const h=z.h.replace(/@@([^@]+)@@/g,(m,f)=>A[f]);document.open();document.write(h);document.close()};
+const go=async(p,sam)=>{$('b').disabled=true;$('o').textContent='Ашылып жатыр… Открываем…';try{await otkryt(p)}catch(e){$('b').disabled=false;if(e.message==='parol'){if(sam)pomni('');$('o').textContent=sam?'':'Құпиясөз қате. Пароль не подошёл, проверьте буквы и цифры.';$('p').select()}else $('o').textContent='Бет жүктелмеді, қайталап көріңіз. Страница не загрузилась, попробуйте ещё раз.'}};
+$('f').onsubmit=e=>{e.preventDefault();go($('p').value)};const s=nayti();if(s)go(s,1);else $('p').focus()})()</script></body></html>
